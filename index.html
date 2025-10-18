@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>确认订单 - 研途导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: #F8F9FC;
+            min-height: 100vh;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .card-shadow:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: #5B6FED;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #4A5FDC;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(91, 111, 237, 0.3);
+        }
+        
+        .price-highlight {
+            background: linear-gradient(135deg, #F0F2FF 0%, #E8EBFF 100%);
+            border-left: 4px solid #5B6FED;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 11px;
+            top: 30px;
+            width: 2px;
+            height: calc(100% - 30px);
+            background: #E5E7EB;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: #E8F5F0;
+            color: #10B981;
+        }
+        
+        .badge-verified {
+            background: #FEF3E2;
+            color: #F59E0B;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .nav-link {
+            color: #6B7280;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #5B6FED;
+        }
+        
+        .nav-link.active {
+            color: #5B6FED;
+            font-weight: 600;
+        }
+        
+        /* 顶部导航栏样式 - 与第一张页面保持一致 */
+        .top-nav {
+            background: white;
+            border-bottom: 1px solid #F0F0F0;
+        }
+        
+        /* 主题色调整为与第一张页面一致的蓝紫色 */
+        .theme-primary {
+            color: #5B6FED;
+        }
+        
+        .theme-bg-primary {
+            background: #5B6FED;
+        }
+        
+        .theme-border-primary {
+            border-color: #5B6FED;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 - 与第一张页面一致 -->
+    <nav class="top-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-10">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl theme-bg-primary flex items-center justify-center shadow-sm">
+                            <i class="fas fa-route text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-gray-900">研途导航</div>
+                            <div class="text-xs text-gray-400">Graduate Journey</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 导航菜单 -->
+                    <div class="flex items-center gap-8 text-sm">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-newspaper mr-1"></i>
+                            资讯中心
+                        </a>
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-robot mr-1"></i>
+                            AI助手
+                        </a>
+                        <a href="#" class="nav-link active">
+                            <i class="fas fa-users mr-1"></i>
+                            导师社区
+                        </a>
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-user-circle mr-1"></i>
+                            个人中心
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 右侧功能区 -->
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="搜索导师、院校..." 
+                               class="w-64 px-4 py-2 pl-10 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-300 focus:bg-white transition-all">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    </div>
+                    
+                    <button class="relative w-10 h-10 rounded-xl hover:bg-gray-50 flex items-center justify-center transition-all">
+                        <i class="far fa-bell text-gray-600 text-lg"></i>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    
+                    <div class="flex items-center gap-3 pl-4 border-l border-gray-200">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" 
+                             class="w-10 h-10 rounded-xl object-cover border-2 border-gray-100" alt="用户头像">
+                        <div class="text-sm">
+                            <div class="font-semibold text-gray-900">张同学</div>
+                            <div class="text-xs text-gray-500">普通会员</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 面包屑导航 -->
+    <div class="max-w-7xl mx-auto px-8 py-6">
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+            <a href="#" class="hover:text-blue-600 transition-colors">首页</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-blue-600 transition-colors">导师社区</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-blue-600 transition-colors">林谦的主页</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="theme-primary font-medium">确认订单</span>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="max-w-7xl mx-auto px-8 pb-16">
+        <div class="grid grid-cols-12 gap-8">
+            <!-- 左侧主要内容 -->
+            <div class="col-span-8 space-y-6 animate-fade-in">
+                <!-- 页面标题 -->
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">确认订单信息</h1>
+                    <p class="text-gray-500">请仔细核对预约详情，确认无误后进行支付</p>
+                </div>
+
+                <!-- 导师信息卡片 -->
+                <div class="bg-white rounded-3xl p-8 card-shadow">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <i class="fas fa-user-graduate theme-primary"></i>
+                            导师信息
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            <span class="badge badge-success">
+                                <i class="fas fa-shield-check"></i>
+                                实名认证
+                            </span>
+                            <span class="badge badge-verified">
+                                <i class="fas fa-crown"></i>
+                                金牌导师
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-6">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" 
+                                 class="w-28 h-28 rounded-2xl object-cover border-4 border-gray-50" alt="林谦">
+                            <div class="absolute -bottom-2 -right-2 w-9 h-9 theme-bg-primary rounded-xl flex items-center justify-center border-4 border-white shadow-lg">
+                                <i class="fas fa-certificate text-white text-sm"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-3">
+                                <h3 class="text-2xl font-bold text-gray-900">林谦</h3>
+                                <span class="px-3 py-1 bg-blue-50 theme-primary text-sm font-medium rounded-lg">
+                                    在读
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center gap-3 text-gray-600 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-university theme-primary"></i>
+                                    <span class="font-semibold">南京大学</span>
+                                </div>
+                                <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                                <span>CS硕士</span>
+                                <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                                <div class="flex items-center gap-1">
+                                    <i class="fas fa-calendar-alt text-gray-400 text-sm"></i>
+                                    <span class="text-sm">GPA 3.6</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-4 py-1.5 bg-purple-50 text-purple-600 rounded-full text-sm font-medium">推荐技巧</span>
+                                <span class="px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">美国留学</span>
+                                <span class="px-4 py-1.5 bg-green-50 text-green-600 rounded-full text-sm font-medium">新加坡</span>
+                                <span class="px-4 py-1.5 bg-orange-50 text-orange-600 rounded-full text-sm font-medium">CS方向</span>
+                            </div>
+                            
+                            <div class="flex items-center gap-8 pt-4 border-t border-gray-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                                        <i class="fas fa-star text-yellow-400 text-lg"></i>
+                                    </div>
+                                    <span class="text-xl font-bold text-gray-900">5.0</span>
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    <span class="font-semibold text-gray-900">126</span> 条评价
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    <span class="font-semibold text-gray-900">92</span> 次咨询
+                                </div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <i class="fas fa-clock theme-primary"></i>
+                                    <span class="text-gray-600">响应时间 <span class="font-semibold text-gray-900">30分钟</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 预约详情卡片 -->
+                <div class="bg-white rounded-3xl p-8 card-shadow">
+                    <h2 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <i class="fas fa-calendar-check theme-primary"></i>
+                        预约详情
+                    </h2>
+                    
+                    <div class="relative space-y-8">
+                        <!-- 时间线 -->
+                        <div class="timeline-line"></div>
+                        
+                        <!-- 服务类型 -->
+                        <div class="flex items-start gap-6 relative">
+                            <div class="w-6 h-6 theme-bg-primary rounded-full flex items-center justify-center flex-shrink-0 shadow-lg ring-4 ring-blue-50">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <div class="flex-1 pt-0.5">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div>
+                                        <h3 class="font-bold text-gray-900 text-lg mb-1">基础咨询服务</h3>
+                                        <p class="text-gray-500 text-sm">1对1视频咨询 · 30分钟深度交流</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-3xl font-bold theme-primary">¥199</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 预约时间 -->
+                        <div class="flex items-start gap-6 relative">
+                            <div class="w-6 h-6 theme-bg-primary rounded-full flex items-center justify-center flex-shrink-0 shadow-lg ring-4 ring-blue-50">
+                                <i class="fas fa-clock text-white text-xs"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-gray-900 mb-4">预约时间</h3>
+                                <div class="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 rounded-2xl p-6 border border-blue-100">
+                                    <div class="flex items-center gap-6">
+                                        <div class="w-20 h-20 bg-white rounded-2xl flex flex-col items-center justify-center shadow-md border border-gray-100">
+                                            <div class="text-sm text-gray-500 font-medium">10月</div>
+                                            <div class="text-3xl font-bold theme-primary leading-none">17</div>
+                                            <div class="text-xs text-gray-400 mt-1">周五</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="text-lg font-bold text-gray-900 mb-2">2025年10月17日</div>
+                                            <div class="flex items-center gap-3">
+                                                <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-xl shadow-sm">
+                                                    <i class="far fa-clock theme-primary"></i>
+                                                    <span class="font-semibold text-gray-900">14:00 - 14:30</span>
+                                                </div>
+                                                <span class="text-sm text-gray-600">北京时间 (GMT+8)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 服务内容 -->
+                        <div class="flex items-start gap-6 relative">
+                            <div class="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-list text-white text-xs"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-gray-900 mb-4">服务包含</h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-video text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-gray-900 text-sm">视频咨询</div>
+                                            <div class="text-xs text-gray-500">30分钟</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-lightbulb text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-gray-900 text-sm">专业建议</div>
+                                            <div class="text-xs text-gray-500">定制化</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-file-alt text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-gray-900 text-sm">文字总结</div>
+                                            <div class="text-xs text-gray-500">课后提供</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-question-circle text-orange-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-gray-900 text-sm">答疑支持</div>
+                                            <div class="text-xs text-gray-500">7天内</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 温馨提示 -->
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-400 rounded-2xl p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-info-circle text-amber-600 text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-amber-900 mb-3">预约须知</h3>
+                            <ul class="text-sm text-amber-800 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-circle text-amber-400 text-xs mt-1.5"></i>
+                                    <span>请提前 5 分钟进入会议室，检查设备和网络连接</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-circle text-amber-400 text-xs mt-1.5"></i>
+                                    <span>建议提前准备好相关问题和申请材料，提高咨询效率</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-circle text-amber-400 text-xs mt-1.5"></i>
+                                    <span>如需取消预约，请至少提前 24 小时联系客服</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-circle text-amber-400 text-xs mt-1.5"></i>
+                                    <span>咨询结束后请及时评价，帮助我们改进服务质量</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧价格摘要 -->
+            <div class="col-span-4 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="sticky top-24 space-y-6">
+                    <!-- 订单摘要 -->
+                    <div class="bg-white rounded-3xl p-7 card-shadow">
+                        <h2 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                            <i class="fas fa-receipt theme-primary"></i>
+                            订单摘要
+                        </h2>
+                        
+                        <div class="space-y-4 mb-6 pb-6 border-b border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">服务费用</span>
+                                <span class="font-semibold text-gray-900">¥199.00</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">平台服务费</span>
+                                <span class="font-semibold text-green-600">-¥0.00</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas fa-gift text-red-500"></i>
+                                    <span class="text-sm text-gray-500">首次咨询优惠</span>
+                                </div>
+                                <span class="px-2.5 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-semibold">免服务费</span>
+                            </div>
+                        </div>
+                        
+                        <div class="price-highlight rounded-2xl p-5 mb-6">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-gray-700 font-semibold">实付金额</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-sm theme-primary font-medium">¥</span>
+                                    <span class="text-4xl font-bold theme-primary">199</span>
+                                    <span class="text-sm theme-primary font-medium">.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full btn-primary text-white py-4 rounded-2xl font-bold text-base mb-4 flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fas fa-lock"></i>
+                            立即支付
+                        </button>
+                        
+                        <div class="flex items-center justify-center gap-6 text-xs text-gray-500">
+                            <div class="flex items-center gap-1.5">
+                                <i class="fas fa-shield-alt text-green-500"></i>
+                                <span>资金安全</span>
+                            </div>
+                            <div class="w-1 h-1 rounded-full bg-gray-300"></div>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fas fa-headset theme-primary"></i>
+                                <span>24h客服</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 支付方式 -->
+                    <div class="bg-white rounded-3xl p-6 card-shadow">
+                        <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fas fa-credit-card theme-primary"></i>
+                            支付方式
+                        </h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-4 border-2 theme-border-primary rounded-2xl cursor-pointer bg-blue-50 transition-all">
+                                <input type="radio" name="payment" checked class="w-5 h-5 theme-primary">
+                                <i class="fab fa-weixin text-green-500 text-2xl"></i>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-gray-900">微信支付</div>
+                                    <div class="text-xs text-gray-500">推荐使用</div>
+                                </div>
+                                <i class="fas fa-check-circle theme-primary"></i>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border-2 border-gray-200 rounded-2xl cursor-pointer hover:border-gray-300 transition-all">
+                                <input type="radio" name="payment" class="w-5 h-5 theme-primary">
+                                <i class="fab fa-alipay text-blue-500 text-2xl"></i>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-gray-900">支付宝</div>
+                                    <div class="text-xs text-gray-500">安全便捷</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 服务保障 -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border border-green-100">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-check text-green-600"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-900">服务保障</h3>
+                        </div>
+                        <ul class="text-sm text-gray-700 space-y-2.5">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check-circle text-green-600 mt-0.5"></i>
+                                <span>服务不满意，<span class="font-semibold text-green-700">全额退款</span></span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check-circle text-green-600 mt-0.5"></i>
+                                <span>导师资质经过<span class="font-semibold text-green-700">严格认证</span></span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check-circle text-green-600 mt-0.5"></i>
+                                <span>平台全程<span class="font-semibold text-green-700">监督服务质量</span></span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check-circle text-green-600 mt-0.5"></i>
+                                <span>投诉渠道<span class="font-semibold text-green-700">畅通透明</span></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 悬浮客服按钮 -->
+    <div class="fixed bottom-10 right-10 flex flex-col gap-3 z-40">
+        <button class="w-14 h-14 bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all flex items-center justify-center text-gray-700 hover:text-blue-600 group">
+            <i class="fas fa-question-circle text-2xl group-hover:scale-110 transition-transform"></i>
+        </button>
+        <button class="w-14 h-14 theme-bg-primary rounded-2xl shadow-xl hover:shadow-2xl transition-all flex items-center justify-center text-white hover:scale-110">
+            <i class="fas fa-headset text-2xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // 支付按钮交互
+        const payBtn = document.querySelector('.btn-primary');
+        payBtn.addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>处理中...';
+            this.style.opacity = '0.7';
+            setTimeout(() => {
+                alert('正在跳转到支付页面...');
+                this.innerHTML = '<i class="fas fa-lock"></i> 立即支付';
+                this.style.opacity = '1';
+            }, 1500);
+        });
+
+        // 支付方式选择效果
+        document.querySelectorAll('input[name="payment"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('border-blue-600', 'bg-blue-50', 'theme-border-primary');
+                    label.classList.add('border-gray-200');
+                });
+                this.parentElement.classList.remove('border-gray-200');
+                this.parentElement.classList.add('border-blue-600', 'bg-blue-50', 'theme-border-primary');
+            });
+        });
+    </script>
+</body>
+</html>
